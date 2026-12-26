@@ -5,7 +5,6 @@ const gb = (b) => (b / 1e9).toFixed(b >= 1e10 ? 0 : 1) + ' GB';
 const dur = (s) => s == null ? '' : s < 90 ? `${Math.round(s)} s` : `${Math.round(s / 60)} min`;
 const COMFY = '/comfy'; // proxied by the Studio server, so the page also works from another device
 const GROUPS = [['Pictures', 'Pictures'], ['Edit a picture', 'Edit'], ['Upscale', 'Upscale'], ['Video', 'Video']];
-const groupOf = (t) => t.group === 'Characters & Avatars' ? 'Edit a picture' : t.group;
 const src = (p) => '/pictures/' + encodeURIComponent(p.file);
 const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('studio.' + k)) ?? d; } catch { return d; } }, set: (k, v) => localStorage.setItem('studio.' + k, JSON.stringify(v)) };
 
@@ -145,7 +144,7 @@ const thumbUrl = (t) => t.thumb ? COMFY + '/templates/' + encodeURIComponent(t.t
 function renderPicker() {
   $('groups').innerHTML = GROUPS.map(([g, l]) => `<button type="button" data-g="${esc(g)}" aria-pressed="${g === pickGroup}">${l}</button>`).join('');
   $('groups').querySelectorAll('button').forEach((b) => b.onclick = () => { pickGroup = b.dataset.g; store.set('pickGroup', pickGroup); renderPicker(); });
-  const list = templates.filter((t) => groupOf(t) === pickGroup);
+  const list = templates.filter((t) => t.group === pickGroup);
   $('cards').innerHTML = list.map((t) => `
     <button class="card" type="button" data-id="${esc(t.id)}" aria-pressed="${current?.id === t.id}">
       <img loading="lazy" alt="" src="${thumbUrl(t)}">
@@ -154,7 +153,7 @@ function renderPicker() {
   $('cards').querySelectorAll('.card').forEach((c) => c.onclick = () => { select(c.dataset.id); $('picker').close(); });
   $('cards').querySelectorAll('img').forEach((i) => i.addEventListener('error', () => { i.src = NOPIC; }, { once: true })); // thumbnails come from ComfyUI: with it closed, show a plain tile
 }
-$('modelBtn').onclick = () => { pickGroup = groupOf(current); renderPicker(); $('picker').showModal(); };
+$('modelBtn').onclick = () => { pickGroup = current.group; renderPicker(); $('picker').showModal(); };
 $('pickerClose').onclick = () => $('picker').close();
 for (const id of ['picker', 'quest', 'cardDlg']) $(id).addEventListener('click', (e) => { if (e.target === $(id)) $(id).close(); });
 
@@ -176,8 +175,8 @@ function select(id, opt = {}) {
   $('consent').hidden = !hasPics; // every card that takes a photo: edit, upscale, picture to video
   renderSlots();
   $('fShape').hidden = !current.shape?.length;
-  $('fDuration').hidden = !current.duration && !current.durationFrames;
-  if (current.duration || current.durationFrames) { $('duration').value = opt.duration ?? current.durationDefault ?? 5; $('durTxt').textContent = $('duration').value + ' s'; }
+  $('fDuration').hidden = !current.duration;
+  if (current.duration) { $('duration').value = opt.duration ?? current.durationDefault ?? 5; $('durTxt').textContent = $('duration').value + ' s'; }
   advChanged = opt.advanced ? { ...opt.advanced } : {};
   $('adv').open = Object.keys(advChanged).length > 0 && $('adv').open;
   loadAdvanced();

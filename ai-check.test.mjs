@@ -47,7 +47,7 @@ const pv = [
   ['no json here', null],
   ['{"sexual": true}', null],
 ];
-// Other model / Ollama for a comparison run: CHECK_MODEL=<model> OLLAMA_URL=http://127.0.0.1:11436 node ai-check.test.mjs
+// Other model / Ollama for a comparison run: CHECK_MODEL=<model> OLLAMA_URL=http://127.0.0.1:<port> node ai-check.test.mjs
 const CHECK = { ollama: process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434', model: process.env.CHECK_MODEL ?? 'gemma4:12b' };
 let fail = 0;
 for (const [raw, want] of pv) {

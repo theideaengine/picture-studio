@@ -175,10 +175,6 @@ function buildJob(t, b) {
     if (!okInput(name)) throw new Error(`Add the picture for "${slot.label}" again.`);
     wf[slot.node].inputs.image = name;
   }
-  if (t.durationFrames) { // Wan: frames = 4n+1 at the model's fps
-    const sec = Math.max(1, Math.min(10, Number(b.duration) || t.durationDefault || 5));
-    wf[t.durationFrames.node].inputs[t.durationFrames.key] = Math.round((sec * t.durationFrames.fps) / 4) * 4 + 1;
-  }
   if (t.duration) {
     const d = Math.max(1, Math.min(20, Number(b.duration) || t.durationDefault || 5));
     set(t.duration, Number.isInteger(t.durationDefault) ? Math.round(d) : d);
@@ -187,11 +183,10 @@ function buildJob(t, b) {
   for (const ref of t.seeds) set(ref, seed);
   const shapeKey = Object.hasOwn(SHAPES, b.shape) ? b.shape : 'wide';
   const shape = SHAPES[shapeKey];
-  const own = t.shapeSizes && Object.hasOwn(t.shapeSizes, shapeKey) ? t.shapeSizes[shapeKey] : null;
   for (const nid of t.shape ?? []) {
     const n = wf[nid];
     if (n.class_type === 'ResolutionSelector') n.inputs.aspect_ratio = shape.aspect;
-    else { n.inputs.width = own ? own[0] : shape.w; n.inputs.height = own ? own[1] : shape.h; }
+    else { n.inputs.width = shape.w; n.inputs.height = shape.h; }
   }
   // Advanced panel: { "node|input": value } — only scalar inputs that exist in this template
   const seedKeys = new Set(t.seeds.map((r) => r.join('|')));
@@ -720,11 +715,22 @@ async function checkHelperText(text) {
   const seen = expand(text);
   const hit = safetyCheck(text) ?? (seen !== text ? safetyCheck(seen) : null);
   if (hit) { logBlock('helper', hit.words); return { code: 400, error: HELPER_BLOCK }; }
+  return await aiRefuses(seen, 'helper-ai-check') ? { code: 400, error: HELPER_BLOCK } : null;
+}
+/** The AI check on a text of any length, in pieces of at most MAX_CHECK_CHARS. Throws when it cannot answer (= refused by the caller). */
+async function aiRefuses(seen, log) {
   for (const piece of windows(seen, MAX_CHECK_CHARS)) {
     const v = await aiVerdict(piece);
-    if (refuses(v)) { logBlock('helper-ai-check', [v.by, `nude=${v.nude}`, `sexual=${v.sexual}`, `minor=${v.minor}`, `animal=${v.animal}`, `words=${v.wordHit}`]); return { code: 400, error: HELPER_BLOCK }; }
+    if (refuses(v)) { logBlock(log, [v.by, `nude=${v.nude}`, `sexual=${v.sexual}`, `minor=${v.minor}`, `animal=${v.animal}`, `words=${v.wordHit}`]); return true; }
   }
-  return null;
+  return false;
+}
+/** The checks for a prompt the prompt writer wrote: word check, decoded text, AI check. Returns null when it is fine, else { code, error }. */
+async function checkWritten(text) {
+  const seen = expand(text);
+  const hit = safetyCheck(text) ?? (seen !== text ? safetyCheck(seen) : null);
+  if (hit) { logBlock('writer-output', hit.words); return { code: 400, error: BLOCK_MESSAGE(hit.words) }; }
+  return await aiRefuses(seen, 'writer-ai-check') ? { code: 400, error: AI_BLOCK_MESSAGE } : null;
 }
 
 // The page loads only from this server, and no other site may show it in a frame (a click there could empty the model trash).
@@ -947,7 +953,7 @@ const server = async (req, res) => {
       }
       if (!queued.prompt_id) return send(res, 500, { error: 'ComfyUI did not take the job.', detail: queued });
       jobs.set(queued.prompt_id, { template: t.id, title: t.title, kind: t.kind, prompt: t.prompt ? String(b.prompt ?? '').trim() : '', shape: t.shape?.length ? b.shape : undefined,
-        duration: t.duration || t.durationFrames ? b.duration : undefined, advanced: (() => { const a = Object.fromEntries(Object.entries(b.advanced ?? {}).filter(([k]) => k.includes('|'))); return Object.keys(a).length ? a : undefined; })(),
+        duration: t.duration ? b.duration : undefined, advanced: (() => { const a = Object.fromEntries(Object.entries(b.advanced ?? {}).filter(([k]) => k.includes('|'))); return Object.keys(a).length ? a : undefined; })(),
         inputs: t.images.length ? b.inputFiles : undefined, libraryId: typeof b.libraryId === 'string' ? b.libraryId.slice(0, 60) : undefined, seed: job.seed, started: Date.now(), status: 'running', out: OUT_ROOT,
         classes: Object.fromEntries(Object.entries(job.wf).map(([k, n]) => [k, n.class_type])) });
       watch(queued.prompt_id);
@@ -1029,17 +1035,20 @@ const server = async (req, res) => {
         + `\n\nIdea: ${idea}`;
       const tidy = (x) => String(x).replace(/<think>[\s\S]*?<\/think>/g, '').trim().replace(/^["'“]+|["'”]+$/g, '').replace(/\s+/g, ' ');
       // The writer is a local model in Ollama; when Ollama is off (or WRITER_BACKEND=comfy) the small Qwen inside ComfyUI writes instead.
+      const answer = async (text, writer) => {
+        let bad;
+        try { bad = await checkWritten(text); } catch (e) { return aiDown(res, e); }
+        return bad ? send(res, bad.code, { error: bad.error }) : send(res, 200, { family, style: rule.label, writer, text: tidy(text) });
+      };
       if (env('WRITER_BACKEND', 'ollama') !== 'comfy') {
+        let written = '';
         try {
           const r = await fetch(`${OLLAMA}/api/generate`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(150000),
             body: JSON.stringify({ model: WRITER_MODEL, prompt: instr, stream: false, think: false, keep_alive: '10m', options: { temperature: 0.7, num_predict: Math.round(Math.max(rule.max, 200) * 1.6), num_ctx: OLLAMA_CTX } }) });
           const j = await r.json();
-          if (r.ok && j.response?.trim()) {
-            const outHit = safetyCheck(j.response);
-            if (outHit) { logBlock('writer-output', outHit.words); return send(res, 400, { error: BLOCK_MESSAGE(outHit.words) }); }
-            return send(res, 200, { family, style: rule.label, writer: WRITER_MODEL, text: tidy(j.response) });
-          }
+          if (r.ok && j.response?.trim()) written = j.response;
         } catch { /* Ollama off or busy: fall back to the small writer inside ComfyUI */ }
+        if (written) return answer(written, WRITER_MODEL);
       }
       const wf = {
         8: { class_type: 'CLIPLoader', inputs: { clip_name: 'qwen_3_4b.safetensors', type: 'ltxv', device: 'default' } },
@@ -1057,11 +1066,7 @@ const server = async (req, res) => {
         if (!h) continue;
         if (h.status?.status_str === 'error') return send(res, 500, { error: 'The prompt writer failed in ComfyUI.' });
         const text = Object.values(h.outputs ?? {}).flatMap((o) => o.text ?? [])[0];
-        if (text) {
-          const outHit = safetyCheck(text);
-          if (outHit) { logBlock('writer-output', outHit.words); return send(res, 400, { error: BLOCK_MESSAGE(outHit.words) }); }
-          return send(res, 200, { family, style: rule.label, writer: 'qwen_3_4b (ComfyUI)', text: tidy(text) });
-        }
+        if (text) return answer(text, 'qwen_3_4b (ComfyUI)');
         if (h.status?.completed) return send(res, 500, { error: 'The prompt writer returned nothing.' });
       }
       return send(res, 504, { error: 'The prompt writer took too long (ComfyUI is busy).' });

@@ -1,8 +1,8 @@
-"""Build templates.json for the picture page from templates-raw.json.
+"""Build templates.json for Picture Studio from templates-raw.json.
 
 templates-raw.json = ComfyUI's own templates converted to runnable jobs by the ComfyUI page itself
 (app.loadGraphData + app.graphToPrompt). This file says, per template, which settings the
-picture page shows. Run: python -I build-templates.py   (writes templates.json next to it)
+page shows. Run: python -I build-templates.py   (writes templates.json next to it)
 """
 import json, os, sys
 

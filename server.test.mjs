@@ -61,6 +61,7 @@ const ollama = createServer(async (req, res) => {
   ollamaCtx.add(b.options?.num_ctx);
   const mark = b.format === 'json' && String(b.prompt).includes('HELPER-NG'); // a text the AI check must refuse
   if (b.format === 'json' && String(b.prompt).includes('HELPER-NOANSWER')) return json(res, { response: 'I cannot say.' });
+  if (b.format !== 'json' && String(b.prompt).includes('Idea: WRITER-')) return json(res, { response: /Idea: (WRITER-\S+)/.exec(b.prompt)[1].replace('WRITER', 'HELPER') }); // the prompt writer's own text
   json(res, { response: mark ? '{"nude":true,"sexual":false,"minor":false,"animal":false}' : b.format === 'json' ? verdict : 'a red bicycle' });
 });
 const listen = (s) => new Promise((r) => s.listen(0, '127.0.0.1', () => r(s.address().port)));
@@ -138,6 +139,12 @@ test('word check, AI check and an unreadable answer all refuse before ComfyUI ge
 test('every Ollama call uses one context size (another one loads the model again)', async () => {
   assert.equal((await call('/api/write-prompt', { idea: 'a red bicycle', template: 'image_z_image_turbo' })).code, 200);
   assert.deepEqual([...ollamaCtx], [8192]);
+});
+test('what the prompt writer writes goes through the AI check too', async () => {
+  const write = (idea) => call('/api/write-prompt', { idea, template: 'image_z_image_turbo' });
+  const refused = await write('WRITER-NG');
+  assert.equal(refused.code, 400); assert.equal(refused.j.text, undefined);
+  assert.match(readFileSync(LOG, 'utf8'), /writer-ai-check/);
 });
 test('a failed job is shown with its reason', async () => {
   failJob = true;

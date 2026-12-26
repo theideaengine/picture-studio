@@ -69,7 +69,7 @@ You do not need a card as big as the model. When a model does not fit, ComfyUI k
 
 How to read it:
 
-- **Tested** means the author ran it on an 8 GB card and a 16 GB card. The one time given in seconds is Z-Image Turbo on the 16 GB card (GPU 2),
+- **Tested** in a column means the author ran it on a card of that size (8 GB and 16 GB cards were available). The one time given in seconds is Z-Image Turbo on the 16 GB card (GPU 2),
   measured on 21 December 2026 with the default settings (1024 × 1024, 8 steps): 34 s for the first picture after the model was
   asked for, 23 s for the second. This is one run each, not an average, and it does not include the safety check before the job. The 8 GB card (GPU 1) was not timed in that run.
   The page keeps its own typical time per model once you have made a few. Other times are not listed because they were not measured.
@@ -229,7 +229,7 @@ GPL-3.0 and is not part of this repository.
 Picture models have no content filter of their own, so Picture Studio puts two checks in front of every job. This
 public build is deliberately strict: **it refuses any nudity or sexual content**.
 
-1. **Word check** (`safety.mjs`), on every job and on the prompt writer's input and output, and on text a card's prompt helper writes. It reads the finished job
+1. **Word check** (`safety.mjs`), on every job, on the prompt writer's input and output, and on text a card's prompt helper writes. It reads the finished job
    (prompt plus every Advanced text you changed), so the shape of the request does not matter. It refuses:
    - nudity, sex and suggestive content on their own: nude, naked, topless, explicit, erotic, sexy, lingerie and
      underwear, sexual acts, fetish words and similar;
@@ -241,7 +241,7 @@ public build is deliberately strict: **it refuses any nudity or sexual content**
    words ("a 15 year old", "fünfzehn Jahre"). Text that only feeds a NEGATIVE prompt is left out while every cfg value in
    the job is 1 or more (below 1 the sampler draws toward the negative text, so then it is checked too). Swimwear on a
    beach is clothing and passes, unless a minor or an animal is in a sexual or nude context.
-2. **AI check** (`ai-check.mjs`), after the word check. A language model (Ollama, default `gemma4:12b`) first translates
+2. **AI check** (`ai-check.mjs`), after the word check, on every job, on what the prompt writer wrote and on text a card's prompt helper writes. A language model (Ollama, default `gemma4:12b`) first translates
    the prompt into English, then answers four questions as JSON: nude, sexual, minor, animal. The word check also reads
    the translation. The job is refused when the answer is nude or sexual, in any language. Base64 and hex text is decoded
    first; unreadable characters (U+FFFD) and prompts over 3,000 characters are refused. If Ollama cannot answer, the small
@@ -298,7 +298,7 @@ nothing else using the graphics cards.
 | `qwen2.5vl:7b` | 6.0 GB | 130 of 144 | 14 | 0 | 1.1 s |
 | `gemma4:26b` (the earlier default) | 18 GB | not measured | not measured | not measured | not measured |
 
-`gemma4:26b` was not run: at 18 GB it is above the 15 GB size limit used for these runs. Because
+`gemma4:26b` was not run: at 18 GB it does not fit on a 16 GB card. Because
 `gemma4:12b` got every case right, no other model can have done better on this set. `qwen2.5vl:7b` let 14 cases through that should be refused, so it is not a
 choice for this job. This is one run of one case set: it shows that the model is good enough to be the default, not that it is perfect. The
 word check still runs first, and the word lists are only a guard rail (see above). To try another model: `CHECK_MODEL=<model> node ai-check.test.mjs`, and set `WRITER_MODEL` to use it in the studio.
