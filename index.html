@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="studio-token" content="__STUDIO_TOKEN__">
+<title>Picture Studio</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><rect width='22' height='22' rx='6' fill='%23ffa88c'/><circle cx='14.5' cy='8' r='2.6' fill='%232a1208'/><path d='M3 15.5c2.2-2 4.2-2 6.5 0s4.3 2 6.5 0 2.4-1.4 3-1v4.5H3z' fill='%232a1208'/></svg>">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="photo" aria-hidden="true"></div><div class="light" aria-hidden="true"><i data-p="day"></i><i data-p="morning"></i><i data-p="evening"></i><i data-p="night"></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.2 1 5.9L12 17l-5.2 2.8 1-5.9-4.3-4.2 5.9-.8z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="M5 19L16 8M14 6l4 4M18 2.5v3M16.5 4h3M6 5v2M5 6h2M19 14v2M18 15h2"/></symbol>
+  <symbol id="i-vary" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5.3L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.3L4 15M4 20v-5h5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 5v14M16 5v14M4 9h4M4 15h4M16 9h4M16 15h4"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-reuse" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/></symbol>
+</svg>
+
+<header>
+  <h1 class="brand"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="6" fill="#ffa88c"/><circle cx="14.5" cy="8" r="2.6" fill="#2a1208"/><path d="M3 15.5c2.2-2 4.2-2 6.5 0s4.3 2 6.5 0 2.4-1.4 3-1v4.5H3z" fill="#2a1208"/></svg>Picture Studio</h1>
+  <p class="hello" id="hello" aria-live="polite"></p>
+  <nav class="tabs" aria-label="Views">
+    <button type="button" aria-current="page" data-view="create">Create</button>
+    <button type="button" data-view="prompts">Prompts</button>
+    <button type="button" data-view="gallery">Gallery</button>
+    <button type="button" data-view="models">Models</button>
+  </nav>
+  <div class="stats">
+    <div class="stat"><span class="dot" id="sDot"></span><span id="sComfy">ComfyUI…</span></div>
+    <button class="btn sm" type="button" id="cardBtn" title="Which graphics card ComfyUI uses. Click to switch." hidden></button>
+    <div class="stat" id="sGpuBox" title="Graphics card memory in use"><span id="sGpuName">GPU</span><div class="meter" id="sGpuM"><i id="sGpu"></i></div><span class="num" id="sGpuTxt"></span></div>
+    <button class="btn sm" type="button" id="sQueue" title="Jobs ComfyUI is working on" hidden></button>
+    <div class="stat" id="sRamBox" title="PC memory in use">RAM<div class="meter" id="sRamM"><i id="sRam"></i></div><span class="num" id="sRamTxt"></span></div>
+  </div>
+</header>
+
+<main id="viewCreate" class="create">
+  <section class="form">
+    <div class="form-scroll">
+      <button class="model" id="modelBtn" type="button" aria-haspopup="dialog">
+        <img id="mThumb" alt=""><span><b id="mTitle">…</b><small id="mNote"></small></span>
+        <span class="chg">Change <svg class="i"><use href="#i-chev"/></svg></span>
+      </button>
+
+      <div class="notice" id="downNotice" role="status" hidden>ComfyUI is not open. Open it, wait until the dot at the top turns green, then make your picture.</div>
+      <div class="notice" id="cardNotice" hidden></div>
+
+      <div class="field" id="fImages"><div class="label">Pictures to work on</div><div class="slots" id="slots"></div>
+        <p class="muted" id="consent" style="font-size:12.5px;margin-top:8px" hidden>Only use photos of people who agreed to it.</p></div>
+
+      <div class="field" id="fPrompt">
+        <div class="label"><label for="prompt" id="promptLabel">What do you want to see?</label>
+          <span><button class="link" id="undoWrite" type="button" hidden>Undo</button> <button class="link" id="example" type="button">Show an example</button></span></div>
+        <textarea id="prompt"></textarea>
+        <div class="writer" id="writer">
+          <button class="btn" id="guided" type="button" title="Answer a few questions by clicking; the AI writes the prompt from them"><svg class="i"><use href="#i-edit"/></svg>Guided</button>
+          <button class="btn" id="write" type="button" title="A local AI turns a few words into a full prompt (about 20 s)"><svg class="i"><use href="#i-wand"/></svg><span id="writeTxt">Write it for me</span></button>
+          <select id="style" aria-label="Style for the prompt writer">
+            <option value="">Any style</option>
+            <option value="@instagram">Instagram post</option>
+            <option value="amateur phone photo, ordinary room light, slight grain, natural skin texture">Phone photo</option>
+            <option value="realistic photograph, natural light, 35mm lens">Photo</option>
+            <option value="cinematic film still, anamorphic lens, dramatic light, shallow depth of field">Cinematic</option>
+            <option value="commercial product photograph, studio lighting, clean background">Product shot</option>
+            <option value="dark quiet luxury, warm bronze and amber tones, low light, no people">Dark luxury</option>
+            <option value="editorial illustration, flat shapes, limited palette">Illustration</option>
+            <option value="stylised 3D animation, soft global illumination">3D cartoon</option>
+            <option value="anime key visual, clean line art, painted background">Anime</option>
+          </select>
+        </div>
+        <p class="muted" id="writeHint" style="font-size:12.5px;margin-top:6px"></p>
+      </div>
+
+      <div class="field" id="fShape"><div class="label">Shape</div>
+        <div class="seg" id="shape">
+          <button type="button" data-v="wide" aria-pressed="true"><i class="shape-i" style="width:18px;height:10px"></i>Wide</button>
+          <button type="button" data-v="square" aria-pressed="false"><i class="shape-i" style="width:12px;height:12px"></i>Square</button>
+          <button type="button" data-v="tall" aria-pressed="false"><i class="shape-i" style="width:9px;height:16px"></i>Tall</button>
+          <button type="button" data-v="feed" aria-pressed="false" title="Instagram post, 4:5"><i class="shape-i" style="width:11px;height:14px"></i>IG post</button>
+        </div>
+      </div>
+
+      <div class="field" id="fDuration"><div class="label"><span>Length</span><span class="num" id="durTxt">5 s</span></div>
+        <div class="range"><input type="range" id="duration" min="2" max="10" step="1" value="5" aria-label="Video length in seconds"></div>
+      </div>
+
+      <div class="field two">
+        <div><div class="label">How many</div>
+          <div class="seg" id="count"><button type="button" data-v="1" aria-pressed="true">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="4" aria-pressed="false">4</button></div></div>
+        <div><div class="label"><label for="seed">Seed</label></div>
+          <div class="seedrow"><input type="text" id="seed" placeholder="random" inputmode="numeric" title="Same seed and same settings give the same result">
+            <button class="btn icon" type="button" id="seedClear" title="Back to random"><svg class="i"><use href="#i-x"/></svg></button></div></div>
+      </div>
+
+      <details class="adv" id="adv">
+        <summary><span><svg class="i"><use href="#i-chev"/></svg>Advanced settings</span><button class="link" id="advReset" type="button" hidden>Reset</button></summary>
+        <div id="advBody"></div>
+      </details>
+    </div>
+    <div class="form-foot">
+      <button class="btn primary go" id="go" type="button">Make picture</button>
+      <button class="btn go sm" id="goAll" type="button" style="height:40px;font-size:13px;margin-top:8px" hidden>Same prompt on all picture models</button>
+      <div class="est"><span id="est"></span><span id="formMsg"></span></div>
+      <div id="queueBox" hidden><h3>Queue <button class="link" id="cancelAll" type="button">Cancel all</button></h3><div id="queue"></div></div>
+    </div>
+  </section>
+
+  <section class="center">
+    <div class="stage" id="stage"></div>
+    <div class="actions" id="actions"></div>
+    <div class="info" id="info"></div>
+  </section>
+
+  <aside class="rail">
+    <h2>Recent <button class="link" id="openGallery" type="button">Open gallery</button></h2>
+    <div class="thumbs" id="recent"></div>
+  </aside>
+</main>
+
+<main id="viewPrompts" class="page" hidden>
+  <div class="bar">
+    <span id="pChips" style="display:contents"></span><span class="sp"></span>
+    <label class="muted" for="person" style="font-size:12.5px">Person in the prompts</label>
+    <input type="text" id="person" style="width:340px;height:34px;padding:0 11px" title="Replaces {person} in every library prompt. Describe the same person each time to keep a similar look.">
+  </div>
+  <div class="cards" id="pGrid" style="padding:0;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))"></div>
+</main>
+
+<main id="viewGallery" class="page" hidden>
+  <div class="bar" id="gBar">
+    <button class="chip" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="fav" aria-pressed="false">Favourites</button>
+    <button class="chip" data-f="image" aria-pressed="false">Pictures</button>
+    <button class="chip" data-f="video" aria-pressed="false">Videos</button>
+    <span class="sp"></span><span class="muted num" id="gCount"></span>
+    <input type="search" id="gSearch" placeholder="Search in prompts" aria-label="Search in prompts">
+  </div>
+  <div class="thumbs wide" id="gGrid"></div>
+  <p style="text-align:center;margin-top:18px"><button class="btn" id="gMore" type="button" hidden>Show more</button></p>
+</main>
+
+<main id="viewModels" class="page" hidden>
+  <div class="sum" id="sum"></div>
+  <div class="bar" id="mBar"></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>File</th><th>Folder</th><th style="text-align:right">Size</th><th>Used by</th><th></th></tr></thead>
+    <tbody id="mBody"></tbody>
+  </table></div>
+  <div class="trash" id="trash"></div>
+</main>
+
+<dialog id="picker" aria-label="Choose a model">
+  <div class="dlg-head"><h2>Choose a model</h2><div class="tabs" id="groups"></div><span class="sp"></span>
+    <button class="btn icon" type="button" id="pickerClose" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="cards" id="cards"></div>
+</dialog>
+
+<dialog id="quest" aria-label="Prompt questionnaire">
+  <div class="dlg-head"><h2>Guided prompt</h2><span class="muted" id="qFor" style="font-size:12.5px"></span><span class="sp"></span>
+    <button class="btn icon" type="button" id="qClose" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="q-body" id="qBody"></div>
+  <div class="q-foot">
+    <div class="q-preview" id="qPreview"></div>
+    <div class="q-actions"><button class="link" type="button" id="qClear">Clear answers</button><span class="sp"></span>
+      <button class="btn" type="button" id="qPlain" title="Put your answers in the prompt box as they are, no AI">Use without AI</button>
+      <button class="btn primary" type="button" id="qWrite"><svg class="i"><use href="#i-wand"/></svg><span id="qWriteTxt">Write the prompt</span></button></div>
+  </div>
+</dialog>
+
+<dialog id="cardDlg" aria-label="Switch graphics card" style="width:min(460px,92vw)">
+  <div class="dlg-head"><h2>Graphics card</h2><span class="sp"></span><button class="btn icon" type="button" id="cardClose" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div style="padding:16px 18px 18px;display:grid;gap:12px">
+    <div class="seg" id="cardPick"></div>
+    <p class="muted" id="cardText" style="font-size:13px"></p>
+    <p id="cardErr" style="font-size:13px;color:var(--bad)" hidden></p>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" type="button" id="cardCancel">Cancel</button><button class="btn primary" type="button" id="cardGo">Switch and restart ComfyUI</button></div>
+  </div>
+</dialog>
+
+<dialog id="light" aria-label="Viewer">
+  <div class="lb">
+    <div class="lb-media" id="lbMedia"></div>
+    <aside class="lb-side">
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="muted num" id="lbPos"></span>
+        <button class="btn icon" type="button" id="lbClose" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+      <div class="actions" id="lbActions"></div>
+      <div><div class="label"><span>Prompt</span><button class="link" id="lbCopy" type="button">Copy</button></div><p id="lbPrompt" style="font-size:13px;white-space:pre-wrap"></p></div>
+      <dl class="kv" id="lbKv"></dl>
+      <p class="muted" style="font-size:12.5px;margin-top:auto">Click the picture or use the wheel to zoom, drag to move. Keys: 0 fit, 1 for 100 %, 2 for 200 %, arrows for next and previous, F for favourite, Esc to close.</p>
+    </aside>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

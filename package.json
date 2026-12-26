@@ -1,0 +1,15 @@
+{
+  "name": "picture-studio",
+  "version": "0.1.0",
+  "description": "A beginner-friendly picture and video studio on top of ComfyUI, with a built-in prompt writer, a prompt library and a two-layer safety check.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node safety.test.mjs && node --test helper-check.test.mjs server.test.mjs",
+    "test:ai": "node ai-check.test.mjs",
+    "audit-prompts": "node prompt-audit.mjs"
+  }
+}

@@ -1,0 +1,8 @@
+pictures/
+logs/
+*.log
+.env*
+config.local.*
+node_modules/
+*.tmp
+*.redteam.json

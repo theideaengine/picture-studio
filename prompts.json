@@ -1,0 +1,463 @@
+{
+ "_about": "Prompt library for Picture Studio. Prompts for Z-Image / MiniMax H3 are full sentences of 85-160 words (those models read sentences, not lists); picture-to-video prompts describe motion and camera only. {person} is replaced by the Person text saved in Picture Studio. shape: wide | square | tall | feed (Instagram post). use = suggested model id. All prompts are clothed, everyday pictures. Check after every edit: node prompt-audit.mjs (Picture Studio must be running).",
+ "categories": [
+  {
+   "id": "instagram",
+   "label": "Instagram"
+  },
+  {
+   "id": "portrait",
+   "label": "Portraits"
+  },
+  {
+   "id": "fashion",
+   "label": "Fashion"
+  },
+  {
+   "id": "travel",
+   "label": "Travel & places"
+  },
+  {
+   "id": "interior",
+   "label": "Homes & interiors"
+  },
+  {
+   "id": "product",
+   "label": "Product & food"
+  },
+  {
+   "id": "edit",
+   "label": "Edit a picture"
+  },
+  {
+   "id": "video",
+   "label": "Video clips"
+  }
+ ],
+ "prompts": [
+  {
+   "id": "ig-mirror-selfie",
+   "cat": "instagram",
+   "title": "Mirror selfie",
+   "shape": "feed",
+   "use": "image_z_image_turbo",
+   "text": "{person} stands in a bright hotel room and photographs her own reflection in a large mirror, holding a smartphone up in front of her chest with a relaxed half smile. She wears an oversized white shirt and high-waisted jeans, and her hair falls loosely over one shoulder. Behind her are an unmade bed with a folded grey blanket and an open suitcase on a luggage rack. Soft daylight comes in from a window on the left and lights the side of her face, with gentle shadows in the room. The picture looks like an ordinary phone photo taken from chest height, with slight grain, natural skin texture and a casual, unposed mood."
+  },
+  {
+   "id": "ig-beach-golden",
+   "cat": "instagram",
+   "title": "Beach at golden hour",
+   "shape": "feed",
+   "use": "image_z_image_turbo",
+   "text": "{person} walks barefoot along the waterline of a quiet Mediterranean beach in the last hour before sunset and looks back over her shoulder toward the camera with an easy smile. She wears a rust-coloured linen sundress and an open white linen shirt that lifts a little in the breeze, and her hair is loose and slightly damp from the sea. The low sun comes from the side and lights the edge of her face and shoulder, while the wet sand in front of her reflects the orange sky. Small waves roll in behind her and the far end of the beach dissolves into haze. The photograph is taken with an 85mm lens at eye level with a shallow depth of field, in warm, natural colours."
+  },
+  {
+   "id": "ig-gym-set",
+   "cat": "instagram",
+   "title": "Gym set",
+   "shape": "tall",
+   "use": "image_z_image_turbo",
+   "text": "{person} pauses mid-workout in a modern gym, one hand resting on a barbell rack and her weight on one leg, and looks toward the camera with a calm, confident expression. She wears a sage-green sports top and matching leggings, her hair is in a high ponytail, and a light sheen of sweat shows on her forehead. Overhead strip lights give soft, even shadows, and mirrors and rows of weights are blurred behind her. The picture is taken like a phone photo from waist height, vertical, with natural skin texture and slightly cool, clean colours."
+  },
+  {
+   "id": "ig-hotel-breakfast",
+   "cat": "instagram",
+   "title": "Hotel breakfast",
+   "shape": "feed",
+   "use": "image_z_image_turbo",
+   "text": "{person} sits at a small round table on a hotel terrace in the morning and holds a white coffee cup in both hands just below her chin. She wears a thick white bathrobe, her hair is loosely tied back and a few strands fall around her face, and she looks out toward the sea with a calm, rested expression. On the table in front of her are a plate of sliced fruit, two croissants on a small board and a glass of orange juice, with a folded linen napkin beside them. Behind her the sea and two palm trees are softly out of focus. Soft morning light comes from the left and gives the scene a warm, muted palette. The picture is taken with a 35mm lens from across the table at seated eye level, with natural skin texture and no retouched look."
+  },
+  {
+   "id": "ig-grwm",
+   "cat": "instagram",
+   "title": "Getting ready",
+   "shape": "tall",
+   "use": "image_z_image_turbo",
+   "text": "{person} sits at a vanity mirror with round bulbs and applies lipstick, her eyes on her own reflection and a playful, concentrated expression on her face. She wears a cream knit cardigan, and her hair is set in soft velcro rollers. On the table in front of her are make-up brushes, a small palette and two perfume bottles. Warm tungsten light from the bulbs falls on her face and leaves the room behind her in soft shadow. The picture is taken with a 50mm lens from slightly behind her shoulder, so the mirror shows her face, with a shallow depth of field and natural skin texture."
+  },
+  {
+   "id": "ig-ootd",
+   "cat": "instagram",
+   "title": "Outfit of the day",
+   "shape": "feed",
+   "use": "image_z_image_turbo",
+   "text": "{person} stands in the middle of a quiet, sunlit street lined with pale stone houses and looks straight at the camera with a relaxed, confident expression. She wears a beige blazer over a plain white top, wide-leg cream trousers and white trainers, and a small tan leather bag hangs from her shoulder. One hand is in her trouser pocket and the other holds the strap of the bag. Soft morning light falls along the street from the left, so the walls on one side are bright and the other side stays in cool shadow. The photograph shows her full length, from head to feet, taken with a 50mm lens at eye level with the street leading away behind her, in a muted, warm colour palette."
+  },
+  {
+   "id": "ig-poolside",
+   "cat": "instagram",
+   "title": "Poolside",
+   "shape": "feed",
+   "use": "image_z_image_turbo",
+   "text": "{person} sits on the edge of an infinity pool with her legs in the water, leaning back on her hands and smiling toward the camera. She wears a white linen sundress, sunglasses and small gold earrings, and her hair is tied back. Behind her are turquoise water and a sea horizon, and bright midday sun gives crisp shadows and strong, saturated summer colours. The picture is taken with a 35mm lens from a low seated angle, with the sparkling pool surface in the foreground and natural skin texture."
+  },
+  {
+   "id": "ig-city-night",
+   "cat": "instagram",
+   "title": "City night out",
+   "shape": "feed",
+   "use": "image_z_image_turbo",
+   "text": "{person} walks along a marina promenade at night and glances past the camera as if someone has just called her name. She wears a champagne satin midi dress with a cropped black leather jacket over her shoulders and holds a small clutch in one hand. Behind her the lights of moored yachts and restaurant signs melt into soft circles of amber and blue, and the pavement is still slightly wet and reflects them. Warm light from a shop window on the left falls across her face and the front of the dress, while the rest of the scene stays dark. The photograph is taken with a 50mm lens at eye level with a shallow depth of field, with a cinematic amber and deep blue palette."
+  },
+  {
+   "id": "ig-yacht-day",
+   "cat": "instagram",
+   "title": "Yacht day",
+   "shape": "tall",
+   "use": "image_z_image_turbo",
+   "text": "{person} sits on the white bow of a motor yacht with one knee drawn up and one hand flat on the deck behind her, and she turns her face into the wind with her eyes half closed. She wears a white linen shirt over navy shorts and small gold hoop earrings, and her hair blows back from her face. The sea around the boat is deep blue with a thin white wake, and a rocky coastline with low green hills runs along the horizon. Strong afternoon sun from high on the right gives clean, bright colours with short shadows. The photograph is taken with a 35mm lens from a low angle on the deck."
+  },
+  {
+   "id": "ig-cafe",
+   "cat": "instagram",
+   "title": "Café table",
+   "shape": "feed",
+   "use": "image_z_image_turbo",
+   "text": "{person} sits at a small marble café table beside a large window and rests her chin on one hand while she looks out at the street. She wears a loose cream knit sweater with the sleeves pushed up, and her hair falls over one shoulder. On the table are a tall glass of iced latte with a paper straw, an open notebook with a pen across it and a phone lying face down. Soft daylight comes through the window from the right and lights her face and the marble, while the inside of the café behind her, with green plants and a few empty wooden chairs, stays softly blurred. The picture is taken with a 50mm lens from the opposite seat, in warm earth tones with a quiet weekday mood."
+  },
+  {
+   "id": "ig-rooftop-sunset",
+   "cat": "instagram",
+   "title": "Rooftop sunset",
+   "shape": "feed",
+   "use": "image_z_image_turbo",
+   "text": "{person} leans back against the glass railing of a rooftop bar at sunset and laughs at something outside the frame, with a cocktail glass held loosely in one hand. She wears a backless olive-green dress and thin gold earrings, and her hair is pinned up with a few loose strands. The sun is low behind her, so her hair and bare shoulders are outlined with a thin rim of gold light, and her face is lit softly by the warm light of the bar in front of her. Far below, the city and the sea fade into a pink and orange haze. The photograph is taken with an 85mm lens at eye level with a shallow depth of field, in a relaxed holiday mood."
+  },
+  {
+   "id": "ig-airport",
+   "cat": "instagram",
+   "title": "Travel day",
+   "shape": "tall",
+   "use": "image_z_image_turbo",
+   "text": "{person} walks through a bright airport terminal pulling a small suitcase and looks back toward the camera in mid-step, candid and a little amused. She wears a matching grey tracksuit, white trainers and a baseball cap, and holds a passport in her free hand. Large windows and blurred departure boards fill the background, and soft daylight lights her evenly from the side. The picture is taken like a phone photo from slightly below eye level, with the movement of the walk caught in her stride, natural skin texture and a clean, neutral colour palette."
+  },
+  {
+   "id": "ig-balcony-morning",
+   "cat": "instagram",
+   "title": "Balcony morning",
+   "shape": "feed",
+   "use": "image_z_image_turbo",
+   "text": "{person} stands on a small balcony in the early morning, seen from the side, and holds a coffee cup close to her chest with both hands. She wears an oversized pale blue shirt with the sleeves rolled up, and her hair is still messy from sleep. Thin white curtains move out through the open balcony door beside her in a light breeze. Beyond the railing, terracotta rooftops step down toward a calm sea, and the sky is a soft mix of pale pink and blue just after sunrise. The light is low, cool and even, without hard shadows. The picture is taken with a 35mm lens from inside the room, so the door frame and the curtain form a soft edge on the left of the frame."
+  },
+  {
+   "id": "ig-photo-dump",
+   "cat": "instagram",
+   "title": "Candid photo dump",
+   "shape": "square",
+   "use": "image_z_image_turbo",
+   "text": "A candid flash photograph shows {person} laughing at a restaurant table, with the framing slightly tilted as if taken in a hurry. She wears a black top and a thin gold necklace, and she looks just past the camera with her head tipped back. On the table in front of her are half-empty wine glasses and shared plates. The direct on-camera flash makes her skin bright and throws a hard shadow onto the dark wall behind her. The picture is imperfect and spontaneous, taken like a phone photo from across the table, with slight grain and natural skin texture."
+  },
+  {
+   "id": "ig-beach-club",
+   "cat": "instagram",
+   "title": "Beach club day bed",
+   "shape": "feed",
+   "use": "image_z_image_turbo",
+   "text": "{person} sits cross-legged on a white day bed at a beach club and looks toward the camera with her sunglasses pushed up into her hair. She wears a terracotta linen shirt dress and a thin gold bracelet. A woven straw bag and a tall glass with ice and a slice of lime stand on a low wooden table beside the bed. Palm leaves above her throw moving stripes of shadow across the white cushions and her shoulders, and the sea is a bright band of turquoise behind the last row of parasols. The photograph is taken with a 50mm lens at the height of the bed, in a sandy, neutral palette with one warm accent colour."
+  },
+  {
+   "id": "pt-window-light",
+   "cat": "portrait",
+   "title": "Window-light portrait",
+   "shape": "feed",
+   "use": "image_z_image_turbo",
+   "text": "A head-and-shoulders portrait shows {person} standing beside a large window, turned three-quarters toward the camera, with a calm and direct gaze. She wears a dark charcoal knit sweater with a wide neck, and her hair is tucked behind one ear. Soft, diffused daylight comes from the window on the left and lights the near side of her face evenly, with a gentle shadow on the far cheek and a small bright reflection in each eye. The wall behind her is a plain warm grey and slightly out of focus. The picture is taken with an 85mm portrait lens at eye level with a shallow depth of field, and it shows natural skin texture with visible pores and no heavy make-up."
+  },
+  {
+   "id": "pt-rembrandt",
+   "cat": "portrait",
+   "title": "Low-key studio portrait",
+   "shape": "feed",
+   "use": "image_z_image_turbo",
+   "text": "A low-key studio portrait shows {person} against a dark charcoal backdrop, with her shoulders turned slightly away and her face toward the camera. A single soft light is placed high on the right, so that the near side of her face is fully lit and the far cheek carries only a small triangle of light under the eye. She wears a black turtleneck, her hair is pulled back, and her expression is serious and composed. A second, weaker light from behind on the left draws a thin bright line along her hair and shoulder and separates her from the background. The photograph is taken with an 85mm lens at eye level with a shallow depth of field, in rich, deep tones."
+  },
+  {
+   "id": "pt-business",
+   "cat": "portrait",
+   "title": "Business headshot",
+   "shape": "square",
+   "use": "image_z_image_turbo",
+   "text": "A professional headshot shows {person} from the chest up, facing the camera with her shoulders turned slightly to one side and a friendly, confident smile. She wears a navy blazer over a white blouse with an open collar, and her hair is neat and falls behind her shoulders. Soft, even studio light comes from the front and slightly above, with a reflector below, so there are almost no shadows under her eyes or chin. The background is a seamless light grey, evenly lit. The picture is taken with an 85mm portrait lens at eye level, centred, with sharp focus on her eyes and natural skin texture."
+  },
+  {
+   "id": "pt-golden-outdoor",
+   "cat": "portrait",
+   "title": "Outdoor golden hour",
+   "shape": "feed",
+   "use": "image_z_image_turbo",
+   "text": "A close portrait shows {person} standing in a field of dry grass at golden hour, with the low sun behind her forming a thin rim of light along her hair. She wears a white cotton dress, and her gentle smile and relaxed shoulders give the picture a quiet, warm mood. Soft light bounces onto her face from the grass in front of her, so her eyes and skin stay evenly lit while the background melts into warm gold. The photograph is taken with an 85mm lens at eye level with a shallow depth of field, in the soft, warm colours of fine-grained colour film."
+  },
+  {
+   "id": "pt-bw",
+   "cat": "portrait",
+   "title": "Black and white",
+   "shape": "feed",
+   "use": "image_z_image_turbo",
+   "text": "A high-contrast black and white portrait shows {person} looking straight into the camera with her hair pulled back and her expression calm and direct. She wears a plain black high-neck top. Hard light from a single source on the right splits her face into a bright half and a deep shadow, in a classic split-light pattern, and the background is plain and dark. The photograph is taken with an 85mm lens at eye level with a shallow depth of field, on fine black and white film with a visible grain and rich, deep tones."
+  },
+  {
+   "id": "pt-anime",
+   "cat": "portrait",
+   "title": "Anime character",
+   "shape": "tall",
+   "use": "image_z_image_turbo",
+   "text": "An anime-style illustration of an adult character with long silver hair and blue eyes, who stands in a seaside town and looks toward the viewer with a light smile. The character wears a white summer dress and a straw hat, and the wind moves the hair and the hem of the dress. Behind them a blue sky with tall white cumulus clouds rises over whitewashed houses and a small harbour. Warm sunlight falls from the upper left, with clean line art, soft cel shading and a painted background full of small details. The view is a vertical upper-body shot with a bright, calm summer mood."
+  },
+  {
+   "id": "pt-anime-night",
+   "cat": "portrait",
+   "title": "Anime, city at night",
+   "shape": "tall",
+   "use": "image_z_image_turbo",
+   "text": "An anime-style illustration of an adult character with short black hair and red eyes, who stands on a city street at night and looks off to the side with a serious expression. The character wears a black jacket with headphones around the neck and keeps both hands in the jacket pockets. Rain falls steadily, and neon signs in pink and blue reflect in the wet pavement and in the puddles around the boots. Cold light from a shop window on the left draws a thin edge along the jacket, and the rest of the street fades into a dark, glowing haze. The view is a vertical three-quarter shot with clean line art, cinematic lighting and a detailed painted background."
+  },
+  {
+   "id": "pt-cartoon",
+   "cat": "portrait",
+   "title": "Stylised cartoon hero",
+   "shape": "tall",
+   "use": "image_z_image_turbo",
+   "text": "A stylised cartoon illustration of an adult hero with short red hair and green eyes, standing on a city rooftop at sunset with both fists on the hips and a confident grin. The hero wears a brown leather jacket over a white t-shirt, and the wind pushes the jacket open. Behind them the skyline glows orange and magenta, with water towers and antennas as dark shapes against the sky. Strong warm light from the setting sun outlines the shoulders and the hair, with bold shapes, thick outlines and saturated colour. The view is vertical and taken from slightly below, which makes the pose look powerful and dynamic."
+  },
+  {
+   "id": "pt-cartoon-fantasy",
+   "cat": "portrait",
+   "title": "Fantasy heroine (cartoon)",
+   "shape": "tall",
+   "use": "image_z_image_turbo",
+   "text": "A stylised cartoon illustration of an adult fantasy warrior with a long braided blonde plait and blue eyes, standing on a rocky cliff and holding a sword low at the side with a determined expression. The warrior wears silver armour and a long red cape that the wind pulls out sideways. Dark storm clouds roll over the mountains behind them, and a break in the clouds sends one shaft of pale light onto the armour. The picture is vertical and taken from below, so the figure rises against the sky, with bold shapes, thick outlines and dramatic, saturated colour."
+  },
+  {
+   "id": "fa-editorial",
+   "cat": "fashion",
+   "title": "Editorial on location",
+   "shape": "feed",
+   "use": "image_z_image_turbo",
+   "text": "A fashion editorial photograph shows {person} standing between two tall white columns of a modern villa, with her chin slightly raised and her eyes on the horizon rather than the camera. She wears a structured cream suit with wide shoulders over a crisp white shirt, and her hair is slicked back tightly. Hard midday sun comes from the upper right and throws sharp, geometric shadows from the columns across the pale stone floor and across one side of her body. Most of the frame is empty white wall and sky. The photograph is taken with a 50mm lens from a low angle, with a minimal composition and a muted palette of cream, white and pale blue."
+  },
+  {
+   "id": "fa-studio-colour",
+   "cat": "fashion",
+   "title": "Studio colour backdrop",
+   "shape": "feed",
+   "use": "image_z_image_turbo",
+   "text": "A full-length studio fashion photograph shows {person} in the middle of a long stride across a seamless terracotta backdrop, with her head turned to look off to the side. She wears a flowing emerald-green satin dress that swings out behind her with the movement, and gold high-heeled sandals. Her hair lifts slightly from her shoulders. Soft, diffused studio light comes from above on the left, so the folds of the satin show bright highlights and deep green shadows, and a faint shadow of her figure falls on the floor to the right. The picture is taken with a 50mm lens at waist height, with her centred in the frame and the strong contrast between the green dress and the terracotta background."
+  },
+  {
+   "id": "fa-evening",
+   "cat": "fashion",
+   "title": "Evening dress on a staircase",
+   "shape": "tall",
+   "use": "image_z_image_turbo",
+   "text": "{person} walks down a wide, curved marble staircase in a long black evening gown with an open back, with one hand sliding lightly along the brass railing and her eyes lowered toward the steps. The gown trails two steps behind her, and her hair is pinned up to show her neck and shoulders. A large chandelier hangs above the staircase and lights her from above, and small amber wall lamps glow along the curved wall, so the polished marble shows warm reflections while the upper part of the hall stays in deep shadow. The photograph is taken with a 35mm lens from the bottom of the stairs looking up, with cinematic lighting and a mood of dark, quiet luxury."
+  },
+  {
+   "id": "tr-harbour-dusk",
+   "cat": "travel",
+   "title": "Harbour at dusk",
+   "shape": "wide",
+   "use": "image_z_image_turbo",
+   "text": "A small Mediterranean fishing harbour lies still at dusk, a few minutes after the sun has set. A row of wooden fishing boats painted white, blue and red is moored along a curved stone quay, with coiled ropes and stacked nets on the stones beside them. Behind the quay stand two-storey houses of pale stone with terracotta roofs, and warm yellow light shines from their windows and from three old street lamps. The water is completely calm and reflects the lamps as long golden streaks. The sky is deep blue overhead and fades to a narrow band of orange on the horizon. The picture is a wide-angle view taken from the end of the quay at standing height, sharp from front to back, with no people."
+  },
+  {
+   "id": "tr-old-town",
+   "cat": "travel",
+   "title": "Old town lane",
+   "shape": "tall",
+   "use": "image_z_image_turbo",
+   "text": "A narrow lane runs uphill through a Mediterranean old town in the late afternoon. The walls on both sides are pale, uneven stone, with blue wooden shutters on the windows and a heavy dark-green door on the right. A large bougainvillea with bright pink flowers spills over the wall above the door and drops petals on the worn stone steps, and an old black bicycle leans against the wall on the left. Warm sunlight falls on the upper part of the left wall, while the lower part of the lane is in cool shadow, and a bright strip of sky shows where the lane turns at the top. The picture is taken with a 35mm lens from the bottom of the lane, with the steps leading the eye upward, and there are no people."
+  },
+  {
+   "id": "tr-mountain-village",
+   "cat": "travel",
+   "title": "Mountain village",
+   "shape": "wide",
+   "use": "builtin_h3_quick",
+   "text": "A small village of stone houses with red-tiled roofs sits on a hillside among dark pine forest and terraced vineyards in the mountains. In the middle of the village stands a church of honey-coloured stone with a square bell tower, and a narrow road winds up toward it between low stone walls. Thin morning mist fills the valley below, so the lower slopes fade into white. The sun has just risen on the right and lights the roofs and the east side of the bell tower with warm light, while the forest behind is still in blue shadow. The picture is a wide establishing view taken from a higher road across the valley, in rich green and terracotta colours, with no people."
+  },
+  {
+   "id": "tr-sea-caves",
+   "cat": "travel",
+   "title": "Sea caves from above",
+   "shape": "wide",
+   "use": "builtin_h3_quick",
+   "text": "An aerial view looks straight down on a stretch of white limestone coast with sea caves and two natural rock arches. The water is clear turquoise close to the cliffs, so the pale rocks and darker patches of seagrass on the sea floor are visible, and it turns deep blue further out. One small white boat with a blue canopy floats near the largest arch and shows how big the cliffs are. Thin lines of white foam mark where the swell meets the rock. The midday sun is high, so there are almost no shadows and the colours are vivid but natural. The picture is taken from directly above, sharp across the whole frame, with no people visible."
+  },
+  {
+   "id": "tr-beach-bar",
+   "cat": "travel",
+   "title": "Beach bar at sunset",
+   "shape": "wide",
+   "use": "image_z_image_turbo",
+   "text": "A beach bar stands empty at sunset, just before the evening guests arrive. A wide wooden deck holds low rattan lounge chairs with cream cushions around small tables, and brass lanterns on the tables are already lit. Strings of warm white lights hang in loose lines between wooden posts overhead. On the nearest table stand two cocktails, one orange and one pale green, with drops of water on the glasses. Beyond the deck the sea is calm and the sky is orange near the horizon and soft violet above. The low sun comes from the left and lights the edges of the chairs and the glasses. The picture is taken with a 35mm lens at table height with the cocktails sharp and the sea softly blurred, with no people."
+  },
+  {
+   "id": "in-dark-luxury-living",
+   "cat": "interior",
+   "title": "Dark luxury living room",
+   "shape": "wide",
+   "use": "builtin_h3_quick",
+   "text": "A dark luxury living room is shown in the evening. The walls are a deep, matte brown, and a low bronze-coloured sofa with amber velvet cushions stands on a thick sand-coloured rug. In front of it is a black marble coffee table with a single brass bowl, and a tall palm grows from a rough clay pot in the corner. A slim brass floor lamp beside the sofa is the only light that is switched on, and it throws a warm pool of light over the cushions and the rug while the edges of the room stay dark. Behind sheer curtains, the last deep-blue light of the evening shows through a tall window. The picture is a wide-angle interior view taken at eye level with straight vertical lines, in bronze, amber and sand tones, with no people."
+  },
+  {
+   "id": "in-terrace-pool",
+   "cat": "interior",
+   "title": "Villa terrace with pool",
+   "shape": "wide",
+   "use": "builtin_h3_quick",
+   "text": "The terrace of a luxury villa is shown at sunset, with an infinity pool whose far edge seems to run straight into the sea. The floor is laid with large sand-coloured stone tiles, and two teak sun loungers with white cushions stand side by side near the water, with a small table and a folded towel between them. Tall palm trees frame the view on the left and right. A brass lantern near the open terrace door is already lit. The water of the pool is perfectly still and mirrors a sky of bronze, orange and pale violet, and the low sun on the horizon draws a line of light across the sea. The picture is a wide-angle view taken from the door of the house at standing height, with no people."
+  },
+  {
+   "id": "in-bedroom-morning",
+   "cat": "interior",
+   "title": "Bedroom in morning light",
+   "shape": "wide",
+   "use": "image_z_image_turbo",
+   "text": "A calm bedroom is shown in soft morning light. A low oak bed with rumpled white linen sheets and two large pillows stands against a wall of warm, sand-coloured plaster, and a woven rattan pendant lamp hangs above one side of it. At the foot of the bed is a simple wooden bench with a folded grey wool blanket. On the left, a glass door to a balcony stands open, and thin white curtains move inward in a light breeze. Through the door, a strip of blue sea and pale sky is visible. The light comes from the balcony side, low and soft, and lays long, gentle shadows across the wooden floor. The picture is taken with a 24mm lens from the corner of the room at chest height with straight vertical lines, in a natural, muted palette, with no people."
+  },
+  {
+   "id": "in-kitchen",
+   "cat": "interior",
+   "title": "Kitchen for a listing",
+   "shape": "wide",
+   "use": "image_z_image_turbo",
+   "text": "A real-estate photograph shows a modern open-plan kitchen. The cabinets are matte dark green with slim brass handles, and the worktop and the large island are pale stone with fine grey veins. Three wooden bar stools stand in a row along the island, and a white bowl of lemons is placed near one end. A brass tap rises above an undermounted sink below a wide window on the left, and soft daylight from that window fills the room evenly. The floor is light oak, and three small pendant lamps hang above the island. The picture is a wide-angle view taken at chest height from the living area, with straight vertical lines and everything sharp from front to back, clean and bright, with no people."
+  },
+  {
+   "id": "pr-product-studio",
+   "cat": "product",
+   "title": "Product on a plinth",
+   "shape": "square",
+   "use": "image_z_image_turbo",
+   "text": "A commercial product photograph shows a single frosted glass perfume bottle with a square brass cap standing on a small round plinth of rough sandstone. The bottle is half full of pale amber liquid, and its front is plain, with no label and no text. Soft, diffused studio light comes from the upper left, so the left edge of the glass glows and a gentle shadow falls to the right across the plinth. The background is a seamless warm beige, and a single dried palm leaf leans behind the plinth, well out of focus. The picture is a close view taken slightly above the height of the bottle, with sharp focus on the bottle and the cap and a minimal, calm composition."
+  },
+  {
+   "id": "pr-flat-lay",
+   "cat": "product",
+   "title": "Flat lay",
+   "shape": "square",
+   "use": "image_z_image_turbo",
+   "text": "A flat-lay photograph, taken from directly above, shows a small set of objects arranged with even spacing on a natural linen tablecloth. In the centre is an open notebook with blank cream pages, and a black fountain pen lies diagonally across it. Around the notebook are a white cup of black coffee on a saucer, a pair of tortoiseshell sunglasses, a folded newspaper and a small sprig of olive leaves. Soft daylight comes from the top of the frame and gives each object a short, light shadow toward the bottom. The fabric shows its weave and a few soft creases. The picture is sharp across the whole frame, in a warm, neutral palette of cream, black and brown."
+  },
+  {
+   "id": "pr-food-plate",
+   "cat": "product",
+   "title": "Restaurant plate",
+   "shape": "feed",
+   "use": "image_z_image_turbo",
+   "text": "A close food photograph shows grilled octopus on a dark, hand-made ceramic plate. Two thick tentacles, charred at the edges, lie across a spoonful of pale fava purée and are finished with olive oil, a pinch of dried oregano and a wedge of lemon on the rim. The plate stands on a rough wooden table, and behind it a glass of white wine and a fork on a linen napkin are softly out of focus. Soft daylight comes from a window on the left, so the oil glistens and the right side of the plate falls into gentle shadow. The picture is taken from a low angle close to the plate with a shallow depth of field, in rich, warm tones."
+  },
+  {
+   "id": "pr-cocktail",
+   "cat": "product",
+   "title": "Cocktail on a bar",
+   "shape": "feed",
+   "use": "image_z_image_turbo",
+   "text": "A single amber cocktail stands on a dark marble bar in a dimly lit room. It is served in a heavy cut-crystal tumbler with one large, clear cube of ice and a thin twist of orange peel resting on the rim. Small drops of water run down the outside of the glass and a faint ring of moisture has formed on the marble. Behind the bar, rows of bottles are lit from below and dissolve into soft circles of gold and green. A small light from behind on the right draws a bright line along the edge of the glass and through the ice, while the front of the bar stays dark. The photograph is a close view taken at the height of the glass with a shallow depth of field, moody and elegant."
+  },
+  {
+   "id": "ed-change-colour",
+   "cat": "edit",
+   "title": "Change a colour",
+   "shape": "feed",
+   "use": "image_minimax_h3_image_edit",
+   "text": "Change the colour of the dress in <Picture 1> to deep emerald green. Keep the woman, her pose, the fabric folds, the lighting and the background unchanged."
+  },
+  {
+   "id": "ed-swap-object",
+   "cat": "edit",
+   "title": "Replace an object",
+   "shape": "feed",
+   "use": "image_minimax_h3_image_edit",
+   "text": "Replace the glass in her hand in <Picture 1> with a white coffee cup. Keep the woman, her hand position, the lighting and the background unchanged."
+  },
+  {
+   "id": "ed-background",
+   "cat": "edit",
+   "title": "New background",
+   "shape": "feed",
+   "use": "image_minimax_h3_image_edit",
+   "text": "Replace the background of <Picture 1> with a beach at sunset, with the sea and an orange sky behind her. Keep the woman, her clothes, her pose and the light on her face unchanged."
+  },
+  {
+   "id": "ed-remove",
+   "cat": "edit",
+   "title": "Remove something",
+   "shape": "feed",
+   "use": "image_minimax_h3_image_edit",
+   "text": "Remove the sunglasses from the woman in <Picture 1> and show her eyes looking at the camera. Keep her face, her hair, the lighting and the background unchanged."
+  },
+  {
+   "id": "vd-walk-promenade",
+   "cat": "video",
+   "title": "Walk on the promenade",
+   "shape": "tall",
+   "use": "video_ltx2_5_t2v",
+   "text": "A medium tracking shot follows {person} as she walks along a palm-lined seaside promenade at sunset. She wears a white linen dress that moves in the breeze, and she brushes her hair back with one hand and glances toward the sea. Warm orange light comes from the left and the palms cast long shadows across the paving. The camera tracks beside her at walking pace and holds her in the centre of the frame. Soft waves, distant voices and her sandals on the stone can be heard."
+  },
+  {
+   "id": "vd-drone-coast",
+   "cat": "video",
+   "title": "Drone over the coast",
+   "shape": "wide",
+   "use": "video_ltx2_5_t2v",
+   "text": "A wide aerial shot moves slowly forward over a turquoise coastline with white cliffs and small sea caves. A single white boat cuts a thin wake across the water far below. The midday sun makes the shallow water glow and the deeper water stays dark blue. The camera glides forward in a straight line at a steady height and ends with the open sea filling the frame. Wind and distant waves are the only sounds."
+  },
+  {
+   "id": "vd-cafe-moment",
+   "cat": "video",
+   "title": "Café moment",
+   "shape": "tall",
+   "use": "video_ltx2_5_t2v",
+   "text": "A close-up shows {person} at a café table by a window. She lifts a coffee cup with both hands, takes a slow sip, lowers it and smiles as she looks out of the window. Soft daylight from the right lights one side of her face and steam rises from the cup. The camera stays static with the background softly blurred. Quiet café murmur, a spoon against china and a soft exhale can be heard."
+  },
+  {
+   "id": "vd-pool-dive",
+   "cat": "video",
+   "title": "Into the pool",
+   "shape": "wide",
+   "use": "video_minimax_h3_t2v",
+   "text": "{person} in a white linen shirt and shorts walks to the edge of an infinity pool, pauses, and jumps in feet first with a big splash. The camera holds a wide static shot from the side with the sea horizon behind the pool. Bright afternoon sun makes the water sparkle. The splash and then quiet water lapping are heard."
+  },
+  {
+   "id": "vd-product-turn",
+   "cat": "video",
+   "title": "Product slow turn",
+   "shape": "square",
+   "use": "video_ltx2_5_t2v",
+   "text": "A close-up shows a frosted glass perfume bottle with a brass cap on a sandstone plinth against a warm beige background. The bottle stays completely still while the camera circles around it slowly from left to right. Soft studio light from above slides across the glass, and a bright highlight travels along the brass cap as the angle changes. The shot ends with the front of the bottle facing the camera. A low, soft ambient tone plays."
+  },
+  {
+   "id": "vd-picture-to-life",
+   "cat": "video",
+   "title": "Bring a picture to life (LTX, with sound)",
+   "shape": "wide",
+   "use": "video_ltx2_5_i2v",
+   "text": "The camera pushes in slowly. Her hair and the fabric of her clothes move gently in the breeze, she blinks and turns her head slightly toward the camera with a small smile. The light stays the same. Soft ambient sound of the place."
+  },
+  {
+   "id": "vd-gentle-life",
+   "cat": "video",
+   "title": "Bring a picture to life (gentle)",
+   "shape": "feed",
+   "use": "video_ltx2_5_i2v",
+   "text": "She blinks, breathes in slowly and turns her head a little toward the camera with a small smile. Her hair moves gently in the breeze and the fabric of her clothes shifts slightly. The camera stays fixed."
+  },
+  {
+   "id": "vd-walk-toward",
+   "cat": "video",
+   "title": "She walks toward the camera",
+   "shape": "tall",
+   "use": "video_ltx2_5_i2v",
+   "text": "She walks slowly toward the camera with relaxed steps, looks down for a moment and then up into the lens. Her hair and clothes move with each step. The camera pulls back at the same pace and keeps her the same size in the frame."
+  },
+  {
+   "id": "vd-interior-glide",
+   "cat": "video",
+   "title": "Glide through a room",
+   "shape": "wide",
+   "use": "video_ltx2_5_t2v",
+   "text": "A wide shot glides slowly forward through a dark luxury living room in the evening. A bronze sofa with amber cushions sits on the left and a black marble table in the centre. A brass floor lamp glows warmly and sheer curtains move in a light breeze by the open terrace door. The camera pushes in toward the terrace and ends on the view of a lit pool outside. Quiet room tone and faint crickets are heard."
+  }
+ ]
+}
