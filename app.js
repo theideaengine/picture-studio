@@ -173,7 +173,7 @@ function select(id, opt = {}) {
   $('writeHint').textContent = current.writes ? `This model reads ${current.writes}. “Write it for me” writes it that way.` : '';
   if (opt.prompt !== undefined) $('prompt').value = opt.prompt;
   $('fImages').hidden = !hasPics;
-  $('consent').hidden = groupOf(current) !== 'Edit a picture';
+  $('consent').hidden = !hasPics; // every card that takes a photo: edit, upscale, picture to video
   renderSlots();
   $('fShape').hidden = !current.shape?.length;
   $('fDuration').hidden = !current.duration && !current.durationFrames;
@@ -504,7 +504,10 @@ async function act(a, p, root) {
       bar.querySelector('[data-no]').onclick = () => { bar.innerHTML = actionsHtml(p); bindActions(bar, p); };
       bar.querySelector('[data-yes]').onclick = async () => {
         const i = pics.findIndex((x) => x.file === p.file);
-        try { await api('/api/pictures/delete', { file: p.file }); } catch (e) { toast('Could not delete: ' + e.message); bar.querySelector('[data-no]').click(); return; }
+        try {
+          const d = await api('/api/pictures/delete', { file: p.file });
+          if (d.comfyCopy === 'not found') toast('Deleted here. ComfyUI\'s own copy was not found in its output folder (see COMFY_OUTPUT in the README).');
+        } catch (e) { toast('Could not delete: ' + e.message); bar.querySelector('[data-no]').click(); return; }
         await loadPics();
         const next = pics[Math.min(i, pics.length - 1)];
         if ($('light').open) next ? openLight(next) : closeLight();

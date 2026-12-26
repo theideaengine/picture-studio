@@ -126,8 +126,8 @@ Everything has a default; set only what differs on your machine. Paths may use `
 | `HOST` | `127.0.0.1` | Address to listen on. If you change it, also list the names you open the page with in `STUDIO_HOSTS`. |
 | `STUDIO_HOSTS` | (none) | Extra `host:port` names the server answers to, comma separated. |
 | `COMFY_URL` | `http://127.0.0.1:8188` | Where ComfyUI answers. |
-| `COMFY_INPUT` | `~/Documents/ComfyUI/input` | ComfyUI's input folder. Uploads go to its `studio/` subfolder; copies older than 14 days are removed at start. |
-| `COMFY_OUTPUT` | `~/Documents/ComfyUI/output` | ComfyUI's output folder. Deleting a picture in the gallery also removes ComfyUI's own copy from here. |
+| `COMFY_INPUT` | `~/Documents/ComfyUI/input` | ComfyUI's input folder. Uploads go to its `studio/` subfolder; the copies Picture Studio made there (names starting with `picture-studio-` or `studio-`) are removed at start when they are older than 14 days. |
+| `COMFY_OUTPUT` | `~/Documents/ComfyUI/output` | ComfyUI's output folder. Deleting a picture in the gallery also removes ComfyUI's own copy from here. If ComfyUI writes to another folder, set this, or its copy stays on disk. |
 | `PICTURES_DIR` | `./pictures` | Where results and their `.json` files are kept. |
 | `MODEL_ROOTS` | `~/Documents/ComfyUI/models` | Model folders for the Models page, separated by `;` (Windows) or `:` (Linux/macOS). Optional label: `Main=E:/models;Spare=F:/models`. |
 | `TRASH_DIR` | `<first model folder>/_trash` | Where deleted model files wait until you empty the trash. |

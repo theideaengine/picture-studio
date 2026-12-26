@@ -850,10 +850,17 @@ const server = async (req, res) => {
       for (const m of notesOf(f)) { try { meta = JSON.parse(readFileSync(join(OUT_ROOT, m), 'utf8')); break; } catch { /* none */ } }
       rmSync(join(OUT_ROOT, f), { force: true });
       for (const m of notesOf(f)) rmSync(join(OUT_ROOT, m), { force: true });
-      if (typeof meta.comfyFile === 'string' && /^[\w./ -]+$/.test(meta.comfyFile) && !meta.comfyFile.includes('..')) rmSync(join(COMFY_OUTPUT, meta.comfyFile), { force: true });
+      // ComfyUI's own copy is only where COMFY_OUTPUT points. When it is not there (ComfyUI writes somewhere else), say so
+      // instead of reporting a full delete.
+      let comfyCopy = 'none';
+      if (typeof meta.comfyFile === 'string' && /^[\w./ -]+$/.test(meta.comfyFile) && !meta.comfyFile.includes('..')) {
+        const copy = join(COMFY_OUTPUT, meta.comfyFile);
+        comfyCopy = existsSync(copy) ? 'removed' : 'not found';
+        rmSync(copy, { force: true });
+      }
       rmSync(join(COMFY_INPUT, 'studio', 'studio-' + f), { force: true }); // the copy made by Edit / Upscale / Make video
       galleryCache = null;
-      return send(res, 200, { ok: true });
+      return send(res, 200, { ok: true, comfyCopy });
     }
     if (route === 'POST /api/upload') {
       // Only letters, digits, _ and - of the name are kept and the ending follows the content, so the job accepts every upload again.
@@ -1090,7 +1097,9 @@ function cleanInputCopies() { try {
   const dir = join(COMFY_INPUT, 'studio');
   if (existsSync(dir)) {
     for (const e of readdirSync(dir, { withFileTypes: true })) {
-      if (!e.isFile()) continue;
+      // Only the copies this program made itself (their names start with picture-studio- or studio-): a file you put
+      // into that folder yourself is never touched.
+      if (!e.isFile() || !/^(picture-studio-|studio-)/.test(e.name)) continue;
       const p = join(dir, e.name);
       if (statSync(p).mtimeMs < old) rmSync(p, { force: true });
     }
