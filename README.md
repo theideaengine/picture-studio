@@ -1,6 +1,8 @@
 # Picture Studio
 
-A beginner-friendly picture and video studio on top of [ComfyUI](https://github.com/comfyanonymous/ComfyUI).
+[![Tests](https://github.com/theideaengine/picture-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/theideaengine/picture-studio/actions/workflows/ci.yml)
+
+A beginner-friendly picture and video studio on top of [ComfyUI](https://github.com/Comfy-Org/ComfyUI).
 
 ComfyUI is powerful, but its node graph is a lot for a first picture. Picture Studio is one plain web page that talks to
 the ComfyUI you already have: pick a model, type a few words, press **Make picture**. Plain Node.js, no `npm install`, no
@@ -278,6 +280,8 @@ node --test helper-check.test.mjs   # prompt helpers: which cards have one, and 
 node ai-check.test.mjs      # 58 cases against Ollama + gemma4:12b (CHECK_MODEL, OLLAMA_URL to change)
 ```
 
+The first three also run on GitHub at every upload, on Windows and Linux (`.github/workflows/ci.yml`). The AI check needs a model on your own PC, so it does not run there.
+
 End-to-end through the real route: `node ai-check.e2e.mjs` starts its own studio against a stand-in ComfyUI that refuses every job, so nothing can be drawn.
 Without Ollama the cases that need it are skipped and the run shows that every job is refused.
 The test phrases about minors, animals and explicit acts are not in this repository. They are kept in private files
@@ -342,3 +346,15 @@ The Outfit font in `assets/fonts/` is under the SIL Open Font License (`assets/f
 `assets/backdrop.webp` and the screenshot `docs/screenshot.webp` (with the lighthouse picture in it) were made with
 Z-Image Turbo (Apache 2.0) in Picture Studio itself on 21 December 2026 (the coast: Wide, seed 597717678445). The screenshot
 leaves out the card thumbnail, which ComfyUI's own template set supplies at run time.
+
+## Help and more apps
+
+Faults, questions and ideas: [open an issue](https://github.com/theideaengine/theideaengine/issues/new/choose). Issues are public, so leave out private data. Security problems: see [`SECURITY.md`](SECURITY.md).
+
+More from The Idea Engine, all free and running on your own PC:
+
+- [Spending tracker](https://github.com/theideaengine/spendtrack): bank statements in, a clear month out
+- [Pension planner](https://github.com/theideaengine/pension): German and UK state pension, and the gap to the income you want
+- [Trading desk](https://github.com/theideaengine/trading): stock research, a portfolio and a trade journal
+
+How the apps were built: [theideaengine.net/blog](https://theideaengine.net/blog/)
